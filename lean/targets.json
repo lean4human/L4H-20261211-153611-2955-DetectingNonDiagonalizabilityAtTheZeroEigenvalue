@@ -24,6 +24,30 @@
           "value": "本题问这族凯莱有向图的不可对角化性是否总能由零特征值处的 Jordan 链见证。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes characteristic three, where the pair families can coincide, and covers both odd field-order residues modulo four.",
+        "correspondence": {
+          "conclusion": "The existence of a nonzero zero-eigenvector in the adjacency image is equivalent to a Jordan block of size at least two at zero.",
+          "correspondence": "The Jordan-chain equations use the full complex adjacency matrix with the paper’s source row and target column orientation.",
+          "definitions": "The field, center quotient, transvection class, connection set, directed arcs, and complex adjacency conventions come from Sections One and Two of the same version.",
+          "hypotheses": "The hypotheses quantify over odd characteristic finite fields and assume both complex non-diagonalizability and the existence of the zero eigenvalue.",
+          "reviewer": "site-review-KnYNxmKFyzWtCZOOC7U-D7UCmbFbNrN8ZTZPrb32HXw",
+          "scope": "The target registers the detection clause with its antecedents. The preceding eigenvalue-existence question and the final reduced-matrix rank bound have their own topic coordinates.",
+          "source_statement": "Question Four dot Two asks in its second sentence whether the zero eigenspace always detects non-diagonalizability under the two preceding conditions."
+        },
+        "dependencies": "The mathematical definitions are local to the frozen Lean target. Standard finite complex Jordan theory identifies the chain condition with the wording of the detection question.",
+        "domains": "The field is finite and of odd characteristic. Vertices are pairs of projective special linear group elements and column vectors are complex functions on those vertices.",
+        "evidence": {
+          "audit_sha256": "5cd60ffee26625bcb21f9aa9950d3a86794c4cb39113e6bfb462aea3a80536c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f0a279048d917014f69b8a6c578b15299c984f5d84697f3f44b95db2c945588f"
+        },
+        "nonvacuity": "The paper exhibits cases in which the two antecedents hold and zero Jordan blocks occur, including the cases covered by Computational Lemma Three dot Two and Table One.",
+        "preparer": "site-publication-6a9be1f79f3fb2347bcebd9ddfb75dec98d88245",
+        "reviewer": "site-review-KnYNxmKFyzWtCZOOC7U-D7UCmbFbNrN8ZTZPrb32HXw",
+        "source_sha256": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c",
+        "target_digest": "92b49be5911d13e159e0d1c912334ae4f228b427f75883b75768332778336a7f"
+      },
       "source": {
         "authors": [
           "Andriaherimanana Sarobidy Razafimahatratra"
@@ -34,7 +58,7 @@
         "revision": "6a9be1f79f3fb2347bcebd9ddfb75dec98d88245",
         "sha256": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92b49be5911d13e159e0d1c912334ae4f228b427f75883b75768332778336a7f"
     }
   }
