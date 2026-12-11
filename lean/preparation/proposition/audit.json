@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantified domain includes characteristic three and both odd residue classes of the field order modulo four.",
+      "clause": "odd-prime-power",
+      "conclusion": "The conditional detection conclusion is required for each field represented by the universal binder.",
+      "definitions": "The source writes the field size as q, and Lean represents the field itself with Field and Finite instances.",
+      "dependencies": "The cardinality and characteristic of a finite field give the correspondence between the source parameter and the Lean binder.",
+      "hypotheses": "Odd ring characteristic expresses the source restriction to a power of an odd prime through the characteristic of a finite field.",
+      "nonvacuity": "Finite fields of every odd prime power order exist, and the author documents examples with the two detection premises.",
+      "quantifiers": "Every finite field of odd characteristic has odd prime power order, and every such order has a finite field.",
+      "scope_and_credit": "The definition of the digraph for any odd prime power is in Section Two of Razafimahatratra’s first preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center quotient and the specified transvection apply in characteristic three, including when the projective group is not simple.",
+      "clause": "projective-group-and-transvection",
+      "conclusion": "The group and canonical element determine the product vertex type and the conjugacy class used in the connection set.",
+      "definitions": "The projective special linear group is the special linear group modulo its center. The class of the upper triangular transvection is the specified element.",
+      "dependencies": "The Mathlib matrix group notation, center quotient map, and special linear transvection implement the definitions in Section Two.",
+      "hypotheses": "The field and odd characteristic are the previously bound inputs. The row indices zero and one are distinct in the two element index type.",
+      "nonvacuity": "The two by two upper triangular matrix has determinant one and supplies an element of the stated quotient.",
+      "quantifiers": "For each quantified field the group is instantiated once, and the transvection uses the multiplicative identity of that field.",
+      "scope_and_credit": "The group and the designated conjugacy class come from Razafimahatratra’s construction in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In characteristic three all three pair formulas coincide for each conjugate, and ordinary set membership handles that coincidence.",
+      "clause": "connection-set",
+      "conclusion": "The defined subset contains each qualifying pair once, which gives the exact set used by adjacency.",
+      "definitions": "The three alternatives give the same ordered pairs as the paper, with the inverse of the square representing the exponent negative two.",
+      "dependencies": "Conjugacy and multiplication on the product group are applied to the projective quotient defined just above.",
+      "hypotheses": "Membership uses conjugacy in the projective group and the three stated equalities. The finite vertex set carries no separate multiplicities.",
+      "nonvacuity": "The transvection class is conjugate to itself and supplies an element of the connection set.",
+      "quantifiers": "For each pair in the product group, membership asks for a group element conjugate to the designated transvection class.",
+      "scope_and_credit": "The three families are the alternative connection set expression in Section Two of the author’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry is defined for all ordered pairs, including equal vertices, whose difference is the identity excluded from the connection set.",
+      "clause": "arc-orientation-and-adjacency",
+      "conclusion": "The adjacency matrix assigns one to an arc and zero to every other entry, exactly as in the first section of the source.",
+      "definitions": "The vertex type is the group product. An arc from the row vertex to the column vertex uses the column vertex times the inverse of the row vertex.",
+      "dependencies": "The group operation and connection membership determine the entries, and the finite index type enables multiplication on columns.",
+      "hypotheses": "The arc criterion uses the previously specified connection set. The same row and column indexing is used over the complex numbers.",
+      "nonvacuity": "The finite product of groups supplies a nonempty vertex type and the matrix is defined on every pair.",
+      "quantifiers": "For every row vertex and column vertex the entry is determined by the same membership criterion.",
+      "scope_and_credit": "The orientation is stated in Section One and is used for this digraph in Proposition Two dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition allows repeated eigenvalues and zero diagonal entries, as required by ordinary diagonalizability over the complex numbers.",
+      "clause": "complex-diagonalizability",
+      "conclusion": "The defining product identity expresses complex diagonalizability, and the question assumes the negation of this predicate.",
+      "definitions": "Matrix units represent invertible matrices, and Matrix.diagonal builds the diagonal matrix from the entry function.",
+      "dependencies": "The diagonalizability predicate uses the finite index instance and matrix operations over the complex numbers.",
+      "hypotheses": "The two matrices in the existence statement have the same finite row and column type as the full adjacency matrix.",
+      "nonvacuity": "Complex square matrices on this finite type have an identity unit, so the definition imposes a substantive condition on the product identity.",
+      "quantifiers": "The predicate is existential in one invertible complex matrix and one complex diagonal entry function on the vertex type.",
+      "scope_and_credit": "Section One of the paper gives the product identity and defines digraph diagonalizability through its adjacency matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both premises are retained for every odd prime power, including cases outside the paper’s finite computations.",
+      "clause": "conditional-zero-eigenvalue",
+      "conclusion": "Under both hypotheses Lean proceeds to the Jordan-chain existence question, retaining the conditional direction of the source.",
+      "definitions": "A zero eigenvalue means there is a nonzero column sent to zero by the full complex adjacency matrix.",
+      "dependencies": "The definition uses the same full adjacency matrix and the complex diagonalizability predicate given earlier in the statement.",
+      "hypotheses": "The source’s opening condition supplies non-diagonalizability, and its If so supplies zero as an eigenvalue for this detection subquestion.",
+      "nonvacuity": "Theorem One dot Two and the preceding paragraph of Question Four dot Two document cases with both hypotheses.",
+      "quantifiers": "The implicit quantifier on field orders is universal, and the zero eigenvalue predicate quantifies existentially over complex columns.",
+      "scope_and_credit": "The first sentence of Question Four dot Two has its own registration and the theorem on kernel existence supplies its answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A longer Jordan block also yields a chain of length two. A size one block gives a zero eigenvector without that block yielding a chain.",
+      "clause": "zero-jordan-chain",
+      "conclusion": "The conclusion asks for zero-eigenvalue detection of non-diagonalizability, as in the detection clause of the second sentence.",
+      "definitions": "The equations give a Jordan chain of length two at zero, equivalent to a Jordan block of size at least two for a finite complex matrix.",
+      "dependencies": "Finite-dimensional Jordan theory relates this image and kernel condition to the requested detection. The matrix is the one fixed by the source arc orientation.",
+      "hypotheses": "The chain imposes that its second nonzero column lies both in the image and in the kernel of the full adjacency matrix.",
+      "nonvacuity": "Section Three and Table One document zero Jordan blocks in the finite range used for Theorem One dot Two.",
+      "quantifiers": "For each field satisfying the premises there must exist two columns with coordinates indexed by the full vertex set.",
+      "scope_and_credit": "Razafimahatratra asked this detection question in Section Four. The final clause separately asks for a quantitative bound on the reduced matrix.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f0a279048d917014f69b8a6c578b15299c984f5d84697f3f44b95db2c945588f",
+  "repository": "lean4human/L4H-20261211-153611-2955-DetectingNonDiagonalizabilityAtTheZeroEigenvalue",
+  "reviewer_operation": "site-review-KnYNxmKFyzWtCZOOC7U-D7UCmbFbNrN8ZTZPrb32HXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the entire detection question, including the antecedents carried by If so, the odd-prime-power domain, the graph construction and adjacency convention, and the full-matrix Jordan-chain conclusion. The source location identifies which clause is registered and records the neighboring existence and reduced-matrix rank questions at their corresponding coordinates.",
+  "source_digest": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c",
+  "target_id": "proposition"
+}
