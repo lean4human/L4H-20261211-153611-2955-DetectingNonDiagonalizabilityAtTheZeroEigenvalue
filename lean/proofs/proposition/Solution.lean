@@ -10,6 +10,27 @@ open D5.S3.Combinatorics.Graph.CayleyGraphs.PSL2Jordan
 open D5.S3.Combinatorics.Graph.CayleyGraphs.PSL2Jordan.Kernels
 open D5.S3.Combinatorics.Graph.CayleyGraphs.PSL2Jordan.Projective
 
+private theorem diagonalizable_of_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℂ} (hA : A.IsHermitian) :
+    ∃ (P : (Matrix n n ℂ)ˣ) (d : n → ℂ),
+      A * (P : Matrix n n ℂ) = (P : Matrix n n ℂ) * Matrix.diagonal d := by
+  let U : Matrix.unitaryGroup n ℂ := hA.eigenvectorUnitary
+  let M : Matrix n n ℂ := U
+  let d : n → ℂ := RCLike.ofReal ∘ hA.eigenvalues
+  have hSpectral : A = M * Matrix.diagonal d * star M := calc
+    A = Unitary.conjStarAlgAut ℂ (Matrix n n ℂ) U (Matrix.diagonal d) :=
+      hA.spectral_theorem
+    _ = M * Matrix.diagonal d * star M :=
+      Unitary.conjStarAlgAut_apply U (Matrix.diagonal d)
+  have hLeft : star M * M = 1 := Unitary.coe_star_mul_self U
+  have hRight : M * star M = 1 := Unitary.coe_mul_star_self U
+  have hMul : A * M = M * Matrix.diagonal d := calc
+    A * M = (M * Matrix.diagonal d * star M) * M :=
+      congrArg (fun B : Matrix n n ℂ => B * M) hSpectral
+    _ = M * Matrix.diagonal d := by rw [mul_assoc, hLeft, mul_one]
+  let P : (Matrix n n ℂ)ˣ := ⟨M, star M, hRight, hLeft⟩
+  exact ⟨P, d, hMul⟩
+
 theorem wishpool_solution : wishpool_target_prop := by
   classical
   unfold wishpool_target_prop
@@ -31,19 +52,9 @@ theorem wishpool_solution : wishpool_target_prop := by
     apply hnondiagonalizable
     have hqNat : Nat.card F % 4 = 1 := by
       simpa only [Nat.card_eq_fintype_card] using hq
-    let A := adjacencyMatrix (generators F)
-    have hHerm : A.IsHermitian := adjacency_isHermitian F hqNat
-    -- Use the same inferred decidable equality as the frozen matrix units.
-    let U := hHerm.eigenvectorUnitary
-    let M : Matrix (GroupPairs F) (GroupPairs F) ℂ := U
-    let d : GroupPairs F → ℂ := fun i => (hHerm.eigenvalues i : ℂ)
-    have hA : A = M * Matrix.diagonal d * star M := hHerm.spectral_theorem
-    have hleft : star M * M = 1 := Unitary.coe_star_mul_self U
-    refine ⟨Unitary.toUnits U, d, ?_⟩
-    change A * M = M * Matrix.diagonal d
-    calc
-      A * M = (M * Matrix.diagonal d * star M) * M := congrArg (fun N => N * M) hA
-      _ = M * Matrix.diagonal d := by rw [mul_assoc, hleft, mul_one]
+    -- Infer the index, both instances, and the matrix from the frozen goal.
+    refine @diagonalizable_of_isHermitian _ _ _ _ ?_
+    exact adjacency_isHermitian F hqNat
   · let chart : Option F ≃ ProjectiveLine F := coordinateEquiv
     obtain ⟨J, hz, hi⟩ := cayley_chain_family F hq (chart none, chart none)
     have hdim : 0 < Module.finrank ℂ (MeanZero (X := Option F) ℂ) :=
