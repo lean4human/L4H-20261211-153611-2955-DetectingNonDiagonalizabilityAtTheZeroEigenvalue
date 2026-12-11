@@ -16,52 +16,39 @@ theorem wishpool_solution : wishpool_target_prop := by
   intro F _ _ hchar
   dsimp only
   intro hnondiagonalizable _hzero
-  letI : Fintype F := Fintype.ofFinite F
-  letI : Fintype (GroupPairs F) := Fintype.ofFinite (GroupPairs F)
-  have hchar_ne : ringChar F ≠ 2 := by omega
-  have hodd : Odd (Fintype.card F) := by
-    first
-    | exact FiniteField.odd_card_of_char_ne_two hchar_ne
-    | exact?
-  have hresidue : Fintype.card F % 4 = 1 ∨ Fintype.card F % 4 = 3 := by omega
+  let : Fintype F := Fintype.ofFinite F
+  let : Fintype (GroupPairs F) := Fintype.ofFinite (GroupPairs F)
+  have hchar_ne : ringChar F ≠ 2 := by
+    intro h
+    rw [h] at hchar
+    exact (Nat.not_even_iff_odd.mpr hchar) ⟨1, rfl⟩
+  have hcard_mod_two : Fintype.card F % 2 = 1 :=
+    FiniteField.odd_card_of_char_ne_two (F := F) hchar_ne
+  have hresidue : Fintype.card F % 4 = 1 ∨ Fintype.card F % 4 = 3 := by
+    omega
   rcases hresidue with hq | hq
   · exfalso
     apply hnondiagonalizable
-    letI : DecidableEq (GroupPairs F) := Classical.decEq (GroupPairs F)
     have hqNat : Nat.card F % 4 = 1 := by
       simpa only [Nat.card_eq_fintype_card] using hq
-    obtain ⟨U, d, hA⟩ := adjacency_diagonalizable F hqNat
+    let A := adjacencyMatrix (generators F)
+    have hHerm : A.IsHermitian := adjacency_isHermitian F hqNat
+    -- Use the same inferred decidable equality as the frozen matrix units.
+    let U := hHerm.eigenvectorUnitary
     let M : Matrix (GroupPairs F) (GroupPairs F) ℂ := U
-    have hleft : star M * M = 1 := by
-      first | exact U.property.1 | exact U.property.2
-    have hright : M * star M = 1 := by
-      first | exact U.property.2 | exact U.property.1
-    have hAP : adjacencyMatrix (generators F) * M =
-        M * Matrix.diagonal (fun i => (d i : ℂ)) := by
-      rw [hA]
-      change (M * Matrix.diagonal (fun i => (d i : ℂ)) * star M) * M = _
-      rw [mul_assoc, hleft, mul_one]
-    refine ⟨⟨M, star M, ?_, ?_⟩, fun i => (d i : ℂ), ?_⟩
-    · calc
-        _ = (1 : Matrix (GroupPairs F) (GroupPairs F) ℂ) := hright
-        _ = _ := by
-          ext i j
-          by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
-    · calc
-        _ = (1 : Matrix (GroupPairs F) (GroupPairs F) ℂ) := hleft
-        _ = _ := by
-          ext i j
-          by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
-    -- The three generator families give the frozen connection set, and
-    -- adjacencyMatrix takes the indicator of v * u⁻¹ in that set at (u, v).
-    · change adjacencyMatrix (generators F) * M = _
-      rw [hAP] <;> congr 1 <;> ext i j <;> by_cases hij : i = j <;>
-        simp [Matrix.diagonal_apply, hij]
+    let d : GroupPairs F → ℂ := fun i => (hHerm.eigenvalues i : ℂ)
+    have hA : A = M * Matrix.diagonal d * star M := hHerm.spectral_theorem
+    have hleft : star M * M = 1 := Unitary.coe_star_mul_self U
+    refine ⟨Unitary.toUnits U, d, ?_⟩
+    change A * M = M * Matrix.diagonal d
+    calc
+      A * M = (M * Matrix.diagonal d * star M) * M := congrArg (fun N => N * M) hA
+      _ = M * Matrix.diagonal d := by rw [mul_assoc, hleft, mul_one]
   · let chart : Option F ≃ ProjectiveLine F := coordinateEquiv
     obtain ⟨J, hz, hi⟩ := cayley_chain_family F hq (chart none, chart none)
     have hdim : 0 < Module.finrank ℂ (MeanZero (X := Option F) ℂ) :=
       (chain_parameter_finrank F).symm ▸ Fintype.card_pos
-    letI : Nontrivial (MeanZero (X := Option F) ℂ) :=
+    let : Nontrivial (MeanZero (X := Option F) ℂ) :=
       Module.nontrivial_of_finrank_pos hdim
     obtain ⟨w, hw⟩ := exists_ne (0 : MeanZero (X := Option F) ℂ)
     let A := adjacencyMatrix (generators F)
