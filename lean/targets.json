@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-153611-2955-DetectingNonDiagonalizabilityAtTheZeroEigenvalue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime power $q$, suppose that $\\Gamma_q$ is non-diagonalizable and that its complex adjacency matrix $A_q$ has eigenvalue $0$. Must $A_q$ have a Jordan block of size at least two at eigenvalue $0$? Equivalently, must there exist complex column vectors $u,v\\in\\mathbb C^{G_q\\times G_q}$ with $v\\ne 0$, $A_qu=v$, and $A_qv=0$?",
+          "title": "Detecting non-diagonalizability at the zero eigenvalue in Razafimahatratra’s Cayley digraphs",
+          "value": "This asks whether the failure of diagonalizability of these Cayley digraphs can always be witnessed by a Jordan chain at the zero eigenvalue."
+        },
+        "zh": {
+          "statement": "对每个奇素数幂 $q$，假设 $\\Gamma_q$ 不可对角化，且其复邻接矩阵 $A_q$ 有特征值 $0$。那么，$A_q$ 在零特征值处是否一定有大小至少为二的 Jordan 块？等价地，是否一定存在复列向量 $u,v\\in\\mathbb C^{G_q\\times G_q}$，使得 $v\\ne 0$、$A_qu=v$ 且 $A_qv=0$？",
+          "title": "在零特征值处检出 Razafimahatratra 凯莱有向图的不可对角化性",
+          "value": "本题问这族凯莱有向图的不可对角化性是否总能由零特征值处的 Jordan 链见证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andriaherimanana Sarobidy Razafimahatratra"
+        ],
+        "locator": "Section Four, Question Four dot Two, the detection clause in the second sentence",
+        "path": "README.md",
+        "prior_credit": "Razafimahatratra posed the detection question and verified detection in the finite range of the main theorem using Computational Lemma Three dot Two and Table One.",
+        "revision": "6a9be1f79f3fb2347bcebd9ddfb75dec98d88245",
+        "sha256": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c"
+      },
+      "state": "preparing",
+      "target_digest": "92b49be5911d13e159e0d1c912334ae4f228b427f75883b75768332778336a7f"
+    }
+  }
 }
