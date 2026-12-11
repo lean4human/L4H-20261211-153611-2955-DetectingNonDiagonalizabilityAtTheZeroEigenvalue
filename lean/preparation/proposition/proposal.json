@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime power $q$",
+      "id": "odd-prime-power",
+      "lean_fragment": "∀ (F : Type) [Field F] [Finite F], Odd (ringChar F) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbb F_q$ be the field of order $q$ and let $G_q=\\operatorname{PSL}_2(\\mathbb F_q)=\\operatorname{SL}_2(\\mathbb F_q)/Z(\\operatorname{SL}_2(\\mathbb F_q))$. Let $h$ be the class of $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$.",
+      "id": "projective-group-and-transvection",
+      "lean_fragment": "    let G := PSL(2, F)\n    let V := G × G\n    letI : Fintype V := Fintype.ofFinite V\n    let h : G :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The connection set $C_q\\subseteq G_q\\times G_q$ consists of the pairs $(x,x^{-1})$, $(x,x^2)$, and $(x^{-2},x^{-1})$ for every $x$ conjugate to $h$ in $G_q$. Repeated pairs count once.",
+      "id": "connection-set",
+      "lean_fragment": "    let C : Set V := {c | ∃ x : G, IsConj h x ∧\n      (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The digraph $\\Gamma_q$ has vertex set $G_q\\times G_q$ and an arc from $g$ to $k$ exactly when $kg^{-1}\\in C_q$. The complex adjacency matrix $A_q$ has entry $1$ at row $g$, column $k$ for an arc from $g$ to $k$, and entry $0$ otherwise.",
+      "id": "arc-orientation-and-adjacency",
+      "lean_fragment": "    let A : Matrix V V ℂ := fun u v => if v * u⁻¹ ∈ C then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Diagonalizability means that an invertible complex matrix $P$ and a complex diagonal matrix $D$ satisfy $A_qP=PD$.",
+      "id": "complex-diagonalizability",
+      "lean_fragment": "    let diagonalizable : Prop :=\n      ∃ (P : (Matrix V V ℂ)ˣ) (d : V → ℂ),\n        A * (P : Matrix V V ℂ) = (P : Matrix V V ℂ) * Matrix.diagonal d\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd prime power $q$, suppose that $\\Gamma_q$ is non-diagonalizable and that its complex adjacency matrix $A_q$ has eigenvalue $0$.",
+      "id": "conditional-zero-eigenvalue",
+      "lean_fragment": "    let hasZeroEigenvalue : Prop := ∃ v : V → ℂ, v ≠ 0 ∧ A.mulVec v = 0\n    ¬ diagonalizable → hasZeroEigenvalue →\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $A_q$ have a Jordan block of size at least two at eigenvalue $0$? Equivalently, must there exist complex column vectors $u,v\\in\\mathbb C^{G_q\\times G_q}$ with $v\\ne 0$, $A_qu=v$, and $A_qv=0$?",
+      "id": "zero-jordan-chain",
+      "lean_fragment": "∃ u v : V → ℂ, v ≠ 0 ∧ A.mulVec u = v ∧ A.mulVec v = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a9be1f79f3fb2347bcebd9ddfb75dec98d88245",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the full complex adjacency matrix and asks whether some nonzero zero-eigenvector has a preimage under that matrix.",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra posed the detection question and verified it in the finite range of the main theorem. The fixed Trureturing result establishes zero-eigenvalue existence for the preceding question.",
+      "motivation": "The author observed non-diagonalizability at the zero eigenvalue in the cases computed for the main theorem and asked if this detection holds throughout the family under the stated hypotheses.",
+      "statement": "For every odd prime power $q$, suppose that $\\Gamma_q$ is non-diagonalizable and that its complex adjacency matrix $A_q$ has eigenvalue $0$. Must $A_q$ have a Jordan block of size at least two at eigenvalue $0$? Equivalently, must there exist complex column vectors $u,v\\in\\mathbb C^{G_q\\times G_q}$ with $v\\ne 0$, $A_qu=v$, and $A_qv=0$?",
+      "title": "Detecting non-diagonalizability at the zero eigenvalue in Razafimahatratra’s Cayley digraphs"
+    },
+    "zh": {
+      "contribution": "形式化使用全复邻接矩阵，将检出条件表述为某个非零的零特征值向量在该矩阵作用下有原像。",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra 提出检出问题，并在主定理的有限范围内加以验证。Trureturing 的固定声明证明了前一问的零特征值存在性。",
+      "motivation": "作者在主定理的计算实例中观察到零特征值处的不可对角化，进而询问在题设条件下，这族凯莱有向图是否总可在零特征值处检出不可对角化性。",
+      "statement": "对每个奇素数幂 $q$，假设 $\\Gamma_q$ 不可对角化，且其复邻接矩阵 $A_q$ 有特征值 $0$。那么，$A_q$ 在零特征值处是否一定有大小至少为二的 Jordan 块？等价地，是否一定存在复列向量 $u,v\\in\\mathbb C^{G_q\\times G_q}$，使得 $v\\ne 0$、$A_qu=v$ 且 $A_qv=0$？",
+      "title": "在零特征值处检出 Razafimahatratra 凯莱有向图的不可对角化性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-153611-2955-DetectingNonDiagonalizabilityAtTheZeroEigenvalue",
+  "review_scope": {
+    "boundary_cases": "The domain includes characteristic three, where the pair families can coincide, and covers both odd field-order residues modulo four.",
+    "correspondence": {
+      "conclusion": "The existence of a nonzero zero-eigenvector in the adjacency image is equivalent to a Jordan block of size at least two at zero.",
+      "correspondence": "The Jordan-chain equations use the full complex adjacency matrix with the paper’s source row and target column orientation.",
+      "definitions": "The field, center quotient, transvection class, connection set, directed arcs, and complex adjacency conventions come from Sections One and Two of the same version.",
+      "hypotheses": "The hypotheses quantify over odd characteristic finite fields and assume both complex non-diagonalizability and the existence of the zero eigenvalue.",
+      "reviewer": "site-review-KnYNxmKFyzWtCZOOC7U-D7UCmbFbNrN8ZTZPrb32HXw",
+      "scope": "The target registers the detection clause with its antecedents. The preceding eigenvalue-existence question and the final reduced-matrix rank bound have their own topic coordinates.",
+      "source_statement": "Question Four dot Two asks in its second sentence whether the zero eigenspace always detects non-diagonalizability under the two preceding conditions."
+    },
+    "dependencies": "The mathematical definitions are local to the frozen Lean target. Standard finite complex Jordan theory identifies the chain condition with the wording of the detection question.",
+    "domains": "The field is finite and of odd characteristic. Vertices are pairs of projective special linear group elements and column vectors are complex functions on those vertices.",
+    "nonvacuity": "The paper exhibits cases in which the two antecedents hold and zero Jordan blocks occur, including the cases covered by Computational Lemma Three dot Two and Table One.",
+    "preparer": "site-publication-6a9be1f79f3fb2347bcebd9ddfb75dec98d88245",
+    "reviewer": "site-review-KnYNxmKFyzWtCZOOC7U-D7UCmbFbNrN8ZTZPrb32HXw",
+    "source_sha256": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c",
+    "target_digest": "92b49be5911d13e159e0d1c912334ae4f228b427f75883b75768332778336a7f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andriaherimanana Sarobidy Razafimahatratra"
+    ],
+    "locator": "Section Four, Question Four dot Two, the detection clause in the second sentence",
+    "path": "README.md",
+    "prior_credit": "Razafimahatratra posed the detection question and verified detection in the finite range of the main theorem using Computational Lemma Three dot Two and Table One.",
+    "revision": "6a9be1f79f3fb2347bcebd9ddfb75dec98d88245",
+    "sha256": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c"
+  },
+  "source_digest": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c",
+  "sources": {
+    "README.md": {
+      "sha256": "7413eb1dd352b95988fd54a7912e9c8ff3404448e5b1e33fcd706bf2007e9c2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped MatrixGroups\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (F : Type) [Field F] [Finite F], Odd (ringChar F) →\n    let G := PSL(2, F)\n    let V := G × G\n    letI : Fintype V := Fintype.ofFinite V\n    let h : G :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))\n    let C : Set V := {c | ∃ x : G, IsConj h x ∧\n      (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}\n    let A : Matrix V V ℂ := fun u v => if v * u⁻¹ ∈ C then 1 else 0\n    let diagonalizable : Prop :=\n      ∃ (P : (Matrix V V ℂ)ˣ) (d : V → ℂ),\n        A * (P : Matrix V V ℂ) = (P : Matrix V V ℂ) * Matrix.diagonal d\n    let hasZeroEigenvalue : Prop := ∃ v : V → ℂ, v ≠ 0 ∧ A.mulVec v = 0\n    ¬ diagonalizable → hasZeroEigenvalue →\n      ∃ u v : V → ℂ, v ≠ 0 ∧ A.mulVec u = v ∧ A.mulVec v = 0\n",
+    "state": "preparing",
+    "target_digest": "92b49be5911d13e159e0d1c912334ae4f228b427f75883b75768332778336a7f"
+  },
+  "target_id": "proposition"
+}
